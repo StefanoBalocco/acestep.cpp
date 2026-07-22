@@ -1,3 +1,9 @@
+acestep.cpp (0.0.20260722~resolute1) resolute; urgency=medium
+
+  * Updated source
+
+ -- Stefano Balocco <Stefano.Balocco@gmail.com>  Wed, 22 Jul 2026 11:23:11 +0200
+
 acestep.cpp (0.0.20260617~resolute2) resolute; urgency=medium
 
   * Added sycl package
