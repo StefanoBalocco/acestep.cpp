@@ -1,3 +1,9 @@
+acestep.cpp (0.0.20260722~resolute1) resolute; urgency=medium
+
+  * Updated source
+
+ -- Stefano Balocco <Stefano.Balocco@gmail.com>  Wed, 22 Jul 2026 11:21:32 +0200
+
 acestep.cpp (0.0.20260621~resolute1) resolute; urgency=medium
 
   * vae: reserve backend scheduler buffers before tiled decode to avoid
