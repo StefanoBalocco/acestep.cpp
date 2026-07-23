@@ -8,6 +8,7 @@ User=acestepcpp
 Group=acestepcpp
 ExecStart=/usr/bin/ace-server --host 0.0.0.0 --port 8085 --models /srv/acestep.cpp/models --adapters /srv/acestep.cpp/adapters
 Environment=GGML_BACKEND=SYCL0
+Environment=LD_LIBRARY_PATH=/opt/intel/oneapi/umf/1.1/lib
 Restart=on-failure
 RestartSec=5
 

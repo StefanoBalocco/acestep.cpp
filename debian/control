@@ -1,4 +1,4 @@
-Source: acestep.cpp
+Source: acestep.cpp-sycl
 Section: sound
 Priority: optional
 Maintainer: Stefano Balocco <stefano.balocco@gmail.com>
@@ -10,15 +10,10 @@ Build-Depends: debhelper (>= 12), cmake, pkg-config, gzip, sed,
                intel-oneapi-compiler-dpcpp-cpp | dpcpp | clang-sycl
 Standards-Version: 3.8.2
 
-Package: acestep.cpp
-Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}
-Description: ACE-Step 1.5 AI Music Generator using GGML
- Base package: server binary, core libraries, data directories.
- Includes the cpu backend for inference.
-
 Package: acestep.cpp-sycl
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}
-Description: ACE-Step GGML SYCL backend
- SYCL-accelerated CPU backend.
+Depends: ${shlibs:Depends}, ${misc:Depends}, intel-oneapi-umf
+Conflicts: acestep.cpp, acestep.cpp-vulkan, acestep.cpp-cuda, acestep.cpp-blas
+Replaces: acestep.cpp, acestep.cpp-vulkan, acestep.cpp-cuda, acestep.cpp-blas
+Description: ACE-Step 1.5 AI Music Generator using GGML (SYCL backend)
+ Full package: server binary, core libraries, CPU and SYCL backends, data directories.
