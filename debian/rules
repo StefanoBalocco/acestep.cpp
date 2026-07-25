@@ -25,6 +25,7 @@ override_dh_auto_configure:
 		-DGGML_BLAS=ON \
 		-DGGML_VULKAN=ON \
 		-DGGML_CUDA=ON \
+		-DTOOLS=ON \
 		-DMP3=ON \
 		-DFLAC=ON \
 		-DOPUS=ON \
@@ -34,7 +35,13 @@ override_dh_auto_configure:
 
 override_dh_auto_install:
 	dh_auto_install --destdir=debian/tmp
-	install -D -m0755 $(BUILDDIR)/ace-server debian/tmp/usr/bin/ace-server
+	install -D -m0755 $(BUILDDIR)/ace-server debian/tmp/usr/bin/acestep.cpp-server
+	install -D -m0755 $(BUILDDIR)/ace-understand debian/tmp/usr/bin/acestep.cpp-understand
+	install -D -m0755 $(BUILDDIR)/ace-synth debian/tmp/usr/bin/acestep.cpp-synth
+	install -D -m0755 $(BUILDDIR)/ace-lm debian/tmp/usr/bin/acestep.cpp-lm
+	install -D -m0755 $(BUILDDIR)/neural-codec debian/tmp/usr/bin/acestep.cpp-neural-codec
+	install -D -m0755 $(BUILDDIR)/quantize debian/tmp/usr/bin/acestep.cpp-quantize
+	install -D -m0755 $(BUILDDIR)/mp3-codec debian/tmp/usr/bin/acestep.cpp-transcode
 	install -D -m0644 models/README.md debian/tmp/srv/acestep.cpp/models/README.md
 	install -D -m0644 adapters/README.md debian/tmp/srv/acestep.cpp/adapters/README.md
 	install -D -m0755 models.sh debian/tmp/srv/acestep.cpp/models.sh

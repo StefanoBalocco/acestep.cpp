@@ -52,7 +52,7 @@ All flags default to `OFF`; the base build is WAV-only and has no external audio
 
 `ace-server` is always built; `-DTOOLS=ON` adds the CLI tools.
 
-Debian package builds enable `-DMP3=ON -DFLAC=ON -DOPUS=ON`
+Debian package builds enable `-DTOOLS=ON -DMP3=ON -DFLAC=ON -DOPUS=ON`
 
 ---
 

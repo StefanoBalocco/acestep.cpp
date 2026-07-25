@@ -1,3 +1,13 @@
+acestep.cpp (0.0.20261224~Balocco13+1) trixie; urgency=medium
+
+  * Merge upstream changes up to dea01b4.
+  * Build and package CLI tools under acestep.cpp-prefixed names.
+  * Rename the server binary and revert VAE buffer pre-reserve.
+  * Select the backend with --device in the systemd units: GGML_BACKEND is
+    no longer read.
+
+ -- Stefano Balocco <Stefano.Balocco@gmail.com>  Thu, 24 Dec 2026 09:15:00 +0100
+
 acestep.cpp (0.0.20260621~Balocco13+1) trixie; urgency=medium
 
   * vae: reserve backend scheduler buffers before tiled decode to avoid
