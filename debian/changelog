@@ -1,3 +1,10 @@
+acestep.cpp (0.0.20260723~resolute1) resolute; urgency=medium
+
+  * Build and package CLI tools under acestep.cpp-prefixed names.
+  * Rename the server binary and revert VAE buffer pre-reserve.
+
+ -- Stefano Balocco <Stefano.Balocco@gmail.com>  Thu, 23 Jul 2026 23:39:37 +0200
+
 acestep.cpp (0.0.20260722~resolute1) resolute; urgency=medium
 
   * Updated source
