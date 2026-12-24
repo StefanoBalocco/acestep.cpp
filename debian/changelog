@@ -1,3 +1,11 @@
+acestep.cpp-sycl (0.0.20261224~resolute1) resolute; urgency=medium
+
+  * Merge upstream changes up to dea01b4.
+  * Select the backend with --device in the systemd units: GGML_BACKEND is
+    no longer read.
+
+ -- Stefano Balocco <Stefano.Balocco@gmail.com>  Thu, 24 Dec 2026 09:55:00 +0100
+
 acestep.cpp-sycl (0.0.20260723~resolute1) resolute; urgency=medium
 
   * Consolidate all runtime files into the SYCL package.
