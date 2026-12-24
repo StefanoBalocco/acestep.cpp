@@ -465,7 +465,7 @@ static struct ggml_tensor * qw3lm_build_attn(struct ggml_context * ctx,
     struct ggml_tensor * attn  = use_flash_attn ? ggml_flash_attn_ext(ctx, q, k_full, v_full, mask, scale, 0.0f, 0.0f) :
                                                   qwen3_attn_f32(ctx, q, k_full, v_full, mask, scale);
     if (use_flash_attn) {
-        ggml_flash_attn_ext_set_prec(attn, GGML_PREC_F32);
+        ggml_prec_set_acc(attn, GGML_PREC_F32);
     }
 
     // Reshape: [D, Nh, S] -> [Nh*D, S]
@@ -489,8 +489,7 @@ static void qw3lm_forward(Qwen3LM * m, const int * token_ids, int n_tokens, int 
     int                   kv_len = kv_pos + n_tokens;
 
     if (kv_len > c.max_seq_len) {
-        fprintf(stderr, "[LM-Forward] FATAL: kv_len %d > max_seq %d\n", kv_len, c.max_seq_len);
-        return;
+        GGML_ABORT("[LM-Forward] kv_len %d > max_seq %d", kv_len, c.max_seq_len);
     }
 
     // Attention window rounded up to 256 and clamped to the cache size:
@@ -646,8 +645,7 @@ static void qw3lm_forward_batch(Qwen3LM *   m,
             max_kv_len = kl;
         }
         if (kl > c.max_seq_len) {
-            fprintf(stderr, "[LM-Batch] FATAL: kv_len %d > max_seq %d (set %d)\n", kl, c.max_seq_len, kv_sets[i]);
-            exit(1);
+            GGML_ABORT("[LM-Batch] kv_len %d > max_seq %d (set %d)", kl, c.max_seq_len, kv_sets[i]);
         }
     }
 
@@ -790,7 +788,7 @@ static void qw3lm_forward_batch(Qwen3LM *   m,
                 m->use_flash_attn ? ggml_flash_attn_ext(ctx, q4, k_batch, v_batch, attn_mask, scale, 0.0f, 0.0f) :
                                     qwen3_attn_f32(ctx, q4, k_batch, v_batch, attn_mask, scale);
             if (m->use_flash_attn) {
-                ggml_flash_attn_ext_set_prec(attn_result, GGML_PREC_F32);
+                ggml_prec_set_acc(attn_result, GGML_PREC_F32);
             }
 
             // Output: [D, Nh, 1, N] -> [Nh*D, N]
