@@ -93,6 +93,7 @@ int main(int argc, char ** argv) {
 			return 0;
 		} else {
 			fprintf(stderr, "[mp3-codec] Unknown option: %s\n", argv[i]);
+			usage(argv[0]);
 			return 1;
 		}
 	}
